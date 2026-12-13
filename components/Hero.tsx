@@ -7,12 +7,12 @@ export default function Hero() {
 
   return (
     <section
-      id="top"
+      id="about"
       aria-labelledby="name"
-      className="pt-8 pb-16 sm:pt-10 sm:pb-24 lg:pt-12 lg:pb-32"
+      className="hero scroll-mt-16 pt-[clamp(1rem,4dvh,3rem)] [@media(max-height:780px)]:pt-4"
     >
-      <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-12">
-        <p className="flex flex-col items-start gap-y-2 font-mono text-[11px] uppercase tracking-[0.28em] text-muted md:flex-row md:items-center md:gap-x-3">
+      <div className="mx-auto max-w-360 px-5 max-sm:[--hero-gap:clamp(0.5rem,calc(9dvh-2.75rem),2.5rem)] sm:px-8 lg:px-12">
+        <p className="flex flex-col items-start gap-y-2 font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-muted [@media(max-height:620px)]:gap-y-1 md:flex-row md:items-center md:gap-x-3">
           <span className="inline-flex items-center gap-2">
             <MapPin size={13} className="text-accent" aria-hidden="true" />
             {profile.location}
@@ -34,37 +34,57 @@ export default function Hero() {
         </p>
         <h1
           id="name"
-          className="mt-6 font-display text-[clamp(2.5rem,12vw,10.5rem)] font-semibold uppercase leading-[0.95] tracking-tight"
+          className="mt-4 font-display text-base font-semibold uppercase leading-[0.88] tracking-[-0.02em] max-sm:mt-(--hero-gap) lg:mt-6"
         >
-          <span className="block">{firstName}</span>{" "}
-          <span className="block">
+          <span className="block pb-1 text-[clamp(3.4rem,12vw,10.5rem)]">
+            {firstName}
+          </span>{" "}
+          <span className="block text-[clamp(3.4rem,12vw,10.5rem)]">
             {rest.join(" ")}
             <span aria-hidden="true" className="text-accent">
               .
             </span>
           </span>
         </h1>
-        <div className="mt-8 flex lg:justify-end">
-          <div className="flex w-full max-w-md flex-col gap-5">
-            <p className="text-base leading-relaxed text-muted">
+        <div className="hero-details mt-4 flex flex-col gap-4 max-sm:mt-(--hero-gap) max-sm:gap-(--hero-gap) lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+          <p className="hero-statement font-display text-[clamp(1.25rem,6.8vw,2.5rem)] font-semibold leading-[1.15] tracking-tight lg:text-[min(3.4vw,2.5rem)]">
+            Making complex systems
+            <br />
+            work{" "}
+            <em className="font-serif font-normal italic tracking-normal text-accent">
+              beautifully together.
+            </em>
+          </p>
+          <div className="hero-bio flex w-full max-w-md flex-col gap-4 max-sm:gap-(--hero-gap) lg:gap-5">
+            <p className="font-display text-base font-semibold leading-relaxed text-pretty text-muted [@media(max-height:780px)_and_(max-width:1023px)]:text-sm">
               {profile.intro}
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-[1.35fr_1fr_auto] items-center gap-2 sm:flex sm:flex-wrap sm:gap-3">
               <a
                 href="#experience"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-4 font-mono text-xs uppercase tracking-[0.18em] text-paper transition-colors hover:bg-accent"
+                className="inline-flex h-11 items-center justify-center gap-1 rounded-full bg-ink font-mono text-[11px] uppercase tracking-wider text-paper transition-colors hover:bg-accent sm:h-12 sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.18em]"
               >
-                View Experience
-                <ArrowUpRight size={15} strokeWidth={1.8} />
+                <span>
+                  <span className="hidden sm:inline">View </span>Experience
+                </span>
+                <ArrowUpRight
+                  className="max-[375px]:hidden"
+                  size={15}
+                  strokeWidth={1.8}
+                />
               </a>
               <a
                 href={profile.resumeUrl}
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-ink/25 px-4 font-mono text-xs uppercase tracking-[0.18em] transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex h-11 items-center justify-center gap-1 rounded-full border border-ink/25 font-mono text-[11px] uppercase tracking-wider transition-colors hover:border-accent hover:text-accent sm:h-12 sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.18em]"
               >
-                <Download size={15} strokeWidth={1.8} />
+                <Download
+                  className="max-[375px]:hidden"
+                  size={15}
+                  strokeWidth={1.8}
+                />
                 Resume
               </a>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-2 max-sm:[&>a]:size-11 sm:gap-1">
                 <a
                   href={profile.github}
                   target="_blank"

@@ -32,6 +32,9 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Sree",
   description: "Portfolio for Sree",
+  icons: {
+    icon: { url: "/code.svg", type: "image/svg+xml", sizes: "any" },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

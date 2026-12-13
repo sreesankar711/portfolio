@@ -5,6 +5,7 @@
 :root {
     color-scheme: light;
     --paper: #f7f3ec;
+    --night: #0a0a0a;
     --ink: #14181b;
     --muted: #4e5a54;
     --line: #ded6c6;
@@ -14,6 +15,7 @@
 html.dark {
     color-scheme: dark;
     --paper: #0a0a0a;
+    --night: #050505;
     --ink: #ede8df;
     --muted: #a6a6a6;
     --line: #262626;
@@ -21,6 +23,9 @@ html.dark {
 }
 
 @theme inline {
+    --color-night: var(--night);
+    --color-bone: #f7f3ec;
+    --animate-marquee: marquee 30s linear infinite;
     --color-paper: var(--paper);
     --color-ink: var(--ink);
     --color-muted: var(--muted);
@@ -29,6 +34,15 @@ html.dark {
     --font-display: var(--face-display);
     --font-mono: var(--face-mono);
     --font-serif: var(--face-serif);
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .link-sweep {
@@ -59,7 +73,38 @@ html.dark {
 }
 
 html {
-    scroll-padding-top: 5.5rem;
+    scroll-snap-type: y mandatory;
+}
+
+@media (40rem <= width < 75rem) and (orientation: portrait) and (min-height: 56rem) {
+    .hero {
+        --tablet-gap: clamp(1.5rem, 8dvh - 2.5rem, 4.5rem);
+        padding-top: 6dvh;
+    }
+
+    .hero h1 {
+        margin-top: var(--tablet-gap);
+    }
+
+    .hero-details {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: var(--tablet-gap);
+        gap: var(--tablet-gap);
+    }
+
+    .hero-statement {
+        font-size: clamp(2.25rem, 5vw, 3.25rem);
+    }
+
+    .hero-bio {
+        max-width: 36rem;
+        gap: min(3dvh, 2.5rem);
+    }
+
+    .hero-bio > p {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
