@@ -4,7 +4,8 @@ export const profile = {
   location: "Trivandrum, Kerala",
   resumeUrl:
     "https://drive.google.com/uc?export=download&id=143SJyTQBNsfRKNcl1d4xJMDOdPjlMZSQ",
-  intro: "I build APIs and web applications with Java and Spring Boot.",
+  intro:
+    "I’m a full-stack Java developer with 2 years of experience building enterprise integration services, API gateways, and web applications using Java, Spring Boot, Apache Camel, Angular, Kafka, AWS, and Agentic AI.",
   edu: "NIT Calicut ’24",
   email: "sreesankar711@gmail.com",
   phone: "+91 90741 97032",

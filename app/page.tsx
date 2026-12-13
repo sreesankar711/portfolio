@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="main" tabIndex={-1}>
+      <main className="pt-16" id="main" tabIndex={-1}>
         <Hero />
         <Marquee />
         {navLinks.map(({ id, label }) => (

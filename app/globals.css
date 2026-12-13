@@ -31,9 +31,43 @@ html.dark {
     --font-serif: var(--face-serif);
 }
 
-html {
-    scroll-padding-top: 5rem;
+.link-sweep {
+    position: relative;
 }
+.link-sweep::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link-sweep::after {
+        transition: none;
+    }
+}
+
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
     background: var(--paper);
     color: var(--ink);
