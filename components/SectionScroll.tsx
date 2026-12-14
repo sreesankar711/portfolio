@@ -23,7 +23,7 @@ export default function SectionScroll() {
 
       const now = performance.now();
       if (
-        now - lastWheel > 180 ||
+        now - lastWheel > 50 ||
         Math.sign(distance) !== Math.sign(event.deltaY)
       ) {
         distance = 0;

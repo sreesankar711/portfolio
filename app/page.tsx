@@ -1,12 +1,14 @@
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
-import { navLinks } from "@/data/portfolio";
 import Marquee from "@/components/Marquee";
 import SectionScroll from "@/components/SectionScroll";
+import Skills from "@/components/Skills";
+import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
+import Education from "@/components/Education";
+import Contact from "@/components/Contact";
 
 export default function Home() {
-  const sections = navLinks.filter(({ id }) => id !== "about");
-
   return (
     <>
       <Navbar />
@@ -21,17 +23,11 @@ export default function Home() {
             <Marquee />
           </div>
         </div>
-        {sections.map(({ id, label }, index) => (
-          <section
-            key={id}
-            id={id}
-            className={`min-h-dvh snap-start snap-always pt-24 pb-16 lg:pt-28 ${index > 0 ? "border-t border-line" : ""}`}
-          >
-            <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-12">
-              <h2 className="font-display text-3xl font-semibold">{label}</h2>
-            </div>
-          </section>
-        ))}
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
       </main>
     </>
   );
