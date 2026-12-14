@@ -31,9 +31,9 @@ export const experience = [
       "Added form validation and role-based access.",
     ],
     points: [
-      "Built REST endpoints and designed database schemas for third-party integrations.",
-      "Developed multi-step workflows with input validation, role-based access and server-side error handling.",
+      "Built REST API endpoints and relational database schemas using ASP.NET Core and SQL Server to handle core data persistence and third-party API integrations",
+      "Developed an ASP.NET Core web application for multi-step user workflows, adding input validation, role-based access, and server-side error handling.",
     ],
-    tags: ["ASP.NET Core", "SQL Server", "REST APIs"],
+    tags: ["C#", "ASP.NET Core", "SQL Server", "REST APIs"],
   },
 ];

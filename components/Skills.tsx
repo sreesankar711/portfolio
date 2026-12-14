@@ -14,7 +14,7 @@ export default function Skills() {
         </p>
         <h2
           id="skills-heading"
-          className="mt-3 mb-[clamp(1.25rem,4dvh,3rem)] font-display text-[clamp(1.5rem,3.3vw,3.1875rem)] font-semibold leading-[1.05] tracking-tight text-balance"
+          className="mt-3 mb-[clamp(1.25rem,4dvh,3rem)] font-heading text-[clamp(1.5rem,3.3vw,3.1875rem)] font-semibold leading-[1.05] tracking-tight text-balance"
         >
           A toolkit built for{" "}
           <em className="font-serif font-normal tracking-normal text-accent">

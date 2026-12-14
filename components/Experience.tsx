@@ -14,7 +14,7 @@ export default function Experience() {
         </p>
         <h2
           id="experience-heading"
-          className="mt-3 font-display text-[clamp(1.5rem,3.3vw,3.1875rem)] leading-[1.05] font-semibold tracking-tight"
+          className="mt-3 font-heading text-[clamp(1.5rem,3.3vw,3.1875rem)] leading-[1.05] font-semibold tracking-tight"
         >
           Where I’ve{" "}
           <em className="font-serif font-normal tracking-normal text-accent">
@@ -51,7 +51,7 @@ export default function Experience() {
                       className={`mt-2 space-y-1 text-sm leading-5 text-ink dark:text-muted sm:mt-[clamp(0.5rem,calc(5dvh-1.75rem),1.25rem)] sm:space-y-2 lg:[@media(min-height:820px)]:text-base ${list === summary ? "hidden max-sm:[@media(max-height:780px)]:block" : "max-sm:[@media(max-height:780px)]:hidden"}`}
                     >
                       {list.map((point) => (
-                        <li key={point} className="flex gap-3">
+                        <li key={point} className="flex gap-3 text-justify">
                           <span
                             aria-hidden="true"
                             className="mt-[0.55em] size-1.5 shrink-0 rotate-45 bg-accent"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import {
+  Manrope,
   Inter,
   Space_Grotesk,
   JetBrains_Mono,
@@ -8,8 +9,13 @@ import {
 } from "next/font/google";
 import "./globals.css";
 
-const font = Inter({
+const font = Manrope({
   subsets: ["latin"],
+});
+
+const heading = Inter({
+  subsets: ["latin"],
+  variable: "--face-heading",
 });
 
 const display = Space_Grotesk({
@@ -41,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${mono.variable} ${serif.variable}`}
+      className={`${display.variable} ${heading.variable} ${mono.variable} ${serif.variable}`}
     >
       <body className={`${font.className} antialiased`}>{children}</body>
     </html>

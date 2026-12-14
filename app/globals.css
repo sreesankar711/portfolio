@@ -32,6 +32,7 @@ html.dark {
     --color-line: var(--line);
     --color-accent: var(--accent);
     --font-display: var(--face-display);
+    --font-heading: var(--face-heading);
     --font-mono: var(--face-mono);
     --font-serif: var(--face-serif);
 }
