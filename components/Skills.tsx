@@ -8,7 +8,7 @@ export default function Skills() {
       className="flex min-h-dvh snap-start snap-always flex-col justify-center pt-20 pb-6 sm:pt-24 sm:pb-10"
     >
       <div className="mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-12">
-        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-muted">
+        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-ink dark:text-muted">
           <span aria-hidden="true" className="h-px w-7 bg-accent" />
           Technical skills
         </p>
@@ -38,7 +38,7 @@ export default function Skills() {
                 {title}
               </dt>
               <dd>
-                <ul className="flex flex-wrap gap-x-2.5 text-sm leading-5 text-muted md:gap-x-3 md:leading-relaxed lg:text-base">
+                <ul className="flex flex-wrap gap-x-2.5 text-sm leading-5 text-ink dark:text-muted md:gap-x-3 md:leading-relaxed lg:text-base">
                   {items.map((item) => (
                     <li
                       key={item}
