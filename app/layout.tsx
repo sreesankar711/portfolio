@@ -7,6 +7,7 @@ import {
   JetBrains_Mono,
   Instrument_Serif,
 } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const font = Manrope({
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           })();
         </script>` }} />
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
