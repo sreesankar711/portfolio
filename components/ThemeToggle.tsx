@@ -1,7 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 function subscribeTheme(update: () => void) {
   const observer = new MutationObserver(update);
@@ -15,15 +15,6 @@ function isDark() {
 
 export default function ThemeToggle() {
   const dark = useSyncExternalStore(subscribeTheme, isDark, () => false);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved) root.classList.toggle("dark", saved === "dark");
-    } catch {
-    }
-  }, []);
 
   function toggleTheme() {
     const next = document.documentElement.classList.toggle("dark");

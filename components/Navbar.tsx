@@ -12,6 +12,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
+  const destination = useRef<string | null>(null);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -114,6 +115,17 @@ export default function Navbar() {
         id="mobile-menu"
         aria-label="Mobile"
         inert={!open}
+        onAnimationComplete={() => {
+          if (open || !destination.current) return;
+          const id = destination.current;
+          destination.current = null;
+          const target = document.getElementById(id === "about" ? "top" : id);
+          if (!target) return;
+          if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: "start" });
+        }}
         initial={false}
         animate={
           open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }
@@ -130,7 +142,12 @@ export default function Navbar() {
               <a
                 ref={index === 0 ? firstLink : undefined}
                 href={`#${id}`}
-                onClick={() => setOpen(false)}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  destination.current = id;
+                  setOpen(false);
+                }}
                 className="flex min-h-12 items-center justify-between border-b border-line font-display text-2xl font-medium"
               >
                 {label}
