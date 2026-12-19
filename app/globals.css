@@ -83,7 +83,7 @@ html {
         padding-top: 6dvh;
     }
 
-    .hero h1 {
+    .hero-name {
         margin-top: var(--tablet-gap);
     }
 
