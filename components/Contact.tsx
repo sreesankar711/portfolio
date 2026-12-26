@@ -190,7 +190,7 @@ export default function Contact() {
         <span>
           © <span ref={year} /> {profile.name}
         </span>
-        <span>Built with Next.js, TypeScript &amp; Supabase</span>
+        <span>Built with Next.js, TypeScript &amp; Neon</span>
         <a
           href="#top"
           aria-label="Back to top"
